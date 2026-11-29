@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F6A48" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>ALTOVIA COFFEE — المحاسبة والمخزون</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0F6A48;
+      --primary-dark: #0A4D34;
+      --primary-light: #EAF5F0;
+      --accent: #C98A2E;
+      --bg: #F2F5F3;
+      --card: #FFFFFF;
+      --text: #14201A;
+      --muted: #5A6B62;
+      --border: #DCE5E0;
+      --danger: #C53030;
+      --success: #1E7E48;
+      --warning: #B7791F;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 106, 72, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(10, 77, 52, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .brand-title { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: #ECFDF5; font-weight: 700; line-height: 1.35; margin-top: 2px; }
+    .brand-sub-2 { font-size: 11px; color: #FDE68A; font-weight: 600; line-height: 1.3; }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: #fff; color: var(--primary-dark); }
+
+    .curr-select {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+        .container { max-width: 1180px; margin: 16px auto; padding: 0 14px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .kpi-title { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .kpi-ico { font-size: 18px; }
+    .kpi-val { font-size: 20px; font-weight: 900; color: var(--text); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .ai-banner {
+      background: linear-gradient(135deg, #0B5338, #147A54);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .ai-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ai-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .ai-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ai-desc { margin: 0 0 12px; font-size: 12.5px; color: #E6F4EE; }
+    .ai-form { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .ai-input {
+      flex: 1;
+      min-width: 220px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .ai-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #FFF5F5; color: var(--danger); border: 1px solid #FEB2B2; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .table-box { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: start; white-space: nowrap; }
+    th { background: #F7FAF8; color: var(--muted); font-weight: 800; }
+
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .pill-paid { background: #E6F6EC; color: var(--success); }
+    .pill-partial { background: #FEF6E6; color: var(--warning); }
+    .pill-unpaid { background: #FFF5F5; color: var(--danger); }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 45;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active { color: var(--primary); background: var(--primary-light); font-weight: 800; }
+    .tab-ico { font-size: 17px; line-height: 1; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+      overflow-y: auto;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .grid-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-form.cols-2 { grid-template-columns: 1fr 1fr; }
+      .grid-form.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      html, body {
+        width: 100%;
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+      }
+
+      body > *:not(#previewModal) {
+        display: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #previewModal.open {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      #previewModal .modal-card {
+        max-width: 100% !important;
+        max-height: none !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        transform: scale(0.84);
+        transform-origin: top center;
+      }
+
+      #invoicePreviewContent,
+      #invoicePreviewContent * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">A</div>
+        <div>
+          <h1 class="brand-title">ALTOVIA COFFEE</h1>
+          <div class="brand-sub">Muhammed Abdulmünim - Gıda mühendisi</div>
+          <div class="brand-sub-2">Muhammed Haj Steyfi</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-switch">
+          <button id="langArBtn" class="lang-btn active" onclick="setLang('ar')">العربية</button>
+          <button id="langTrBtn" class="lang-btn" onclick="setLang('tr')">Türkçe</button>
+          <button id="langEnBtn" class="lang-btn" onclick="setLang('en')">English</button>
+        </div>
+        <select id="globalCurrency" class="curr-select" onchange="changeGlobalCurrency(this.value)">
+          <option value="TRY">TRY (₺)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="SYP">SYP</option>
+          <option value="SAR">SAR</option>
+          <option value="AED">AED</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-dashboard">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <section class="ai-banner no-print">
+        <div class="ai-head">
+          <h2 id="aiTitle" class="ai-title">ALTOVIA AI | المساعد الذكي للفواتير والحسابات</h2>
+          <span class="ai-badge">AR / TR / EN</span>
+        </div>
+        <p id="aiDesc" class="ai-desc">اكتب أو انطق تفاصيل الفاتورة (عميل أو مورد، أصناف، كميات، أسعار، مدفوع أو آجل) بالعربية أو التركية أو الإنجليزية</p>
+        <div class="ai-form">
+          <input id="aiPromptInput" class="ai-input" type="text" placeholder="مثال: فاتورة مبيعات للعميل أحمد 10 كغ بن بسعر..." />
+          <button id="aiParseBtn" class="btn btn-light" type="button" onclick="runAiParser()">تحليل</button>
+          <button id="voiceBtn" class="btn btn-soft" type="button" onclick="startVoiceInput()">🎤 اضغط للتحدث</button>
+        </div>
+        <div class="ai-actions">
+          <button id="quickSaleBtn" class="btn btn-light btn-sm" type="button" onclick="openInvoiceModal('sale')">＋ فاتورة مبيعات</button>
+          <button id="quickPurchaseBtn" class="btn btn-soft btn-sm" type="button" onclick="openInvoiceModal('purchase')">＋ فاتورة مشتريات</button>
+        </div>
+        <div id="aiStatusMsg" style="margin-top:8px;font-size:12px;color:#ECFDF5;"></div>
+      </section>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="recentInvTitle" class="card-title">آخر الفواتير المسجلة</h2>
+          <button id="viewAllInvBtn" class="btn btn-outline btn-sm" onclick="switchTab('invoices')">عرض الكل</button>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead><tr id="recentInvHead"></tr></thead>
+            <tbody id="recentInvBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+        <section id="tab-invoices" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="allInvTitle" class="card-title">سجل الفواتير</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="invTabSaleBtn" class="btn btn-primary btn-sm" onclick="openInvoiceModal('sale')">＋ مبيعات</button>
+            <button id="invTabPurchaseBtn" class="btn btn-soft btn-sm" onclick="openInvoiceModal('purchase')">＋ مشتريات</button>
+          </div>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead><tr id="allInvHead"></tr></thead>
+            <tbody id="allInvBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-products" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="prodTitle" class="card-title">المخزون والمنتجات</h2>
+          <button id="addProdBtn" class="btn btn-primary btn-sm" onclick="openProductModal()">＋ إضافة صنف</button>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead><tr id="prodHead"></tr></thead>
+            <tbody id="prodBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-parties" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="partiesTitle" class="card-title">العملاء والموردون</h2>
+          <button id="addPartyBtn" class="btn btn-primary btn-sm" onclick="openPartyModal()">＋ إضافة حساب</button>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead><tr id="partiesHead"></tr></thead>
+            <tbody id="partiesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cash" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="cashTitle" class="card-title">الصندوق والسيولة</h2>
+          <button id="addCashBtn" class="btn btn-primary btn-sm" onclick="openCashModal()">＋ حركة صندوق</button>
+        </div>
+        <div class="kpi-grid" id="cashBalancesSummary"></div>
+        <div class="table-box">
+          <table>
+            <thead><tr id="cashHead"></tr></thead>
+            <tbody id="cashBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="backupTitle" class="card-title">النسخ الاحتياطي وإدارة البيانات</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="exportJsonBtn" class="btn btn-soft btn-sm" onclick="exportJsonBackup()">⬇️ تصدير JSON</button>
+          <label id="importJsonLbl" class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+            ⬆️ استيراد JSON
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonBackup(event)" />
+          </label>
+          <button id="resetDataBtn" class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ تصفير البيانات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar no-print">
+    <button id="nav-dashboard" class="tab-btn active" onclick="switchTab('dashboard')">
+      <span class="tab-ico">📊</span><span id="navDashLbl">المساعد</span>
+    </button>
+    <button id="nav-invoices" class="tab-btn" onclick="switchTab('invoices')">
+      <span class="tab-ico">🧾</span><span id="navInvLbl">الفواتير</span>
+    </button>
+    <button id="nav-products" class="tab-btn" onclick="switchTab('products')">
+      <span class="tab-ico">📦</span><span id="navProdLbl">المخزون</span>
+    </button>
+    <button id="nav-parties" class="tab-btn" onclick="switchTab('parties')">
+      <span class="tab-ico">👥</span><span id="navPartiesLbl">الحسابات</span>
+    </button>
+    <button id="nav-cash" class="tab-btn" onclick="switchTab('cash')">
+      <span class="tab-ico">💰</span><span id="navCashLbl">الصندوق</span>
+    </button>
+  </nav>
+    <div class="modal-bg" id="invoiceModal">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="invoiceModalTitle" class="card-title">فاتورة جديدة</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('invoiceModal')">✕</button>
+      </div>
+      <form onsubmit="saveInvoice(event)">
+        <input type="hidden" id="invType" value="sale" />
+        <div class="grid-form cols-3" style="margin-bottom:10px;">
+          <div>
+            <label id="invPartyLbl">العميل / المورد</label>
+            <select id="invPartySelect"></select>
+          </div>
+          <div>
+            <label id="invCurrLbl">العملة</label>
+            <select id="invCurrency" onchange="updateInvoiceTotals()">
+              <option value="TRY">TRY</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="SYP">SYP</option>
+              <option value="SAR">SAR</option>
+              <option value="AED">AED</option>
+            </select>
+          </div>
+          <div>
+            <label id="invDateLbl">التاريخ</label>
+            <input type="date" id="invDate" required />
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label id="invItemsLbl" style="margin:0;">بنود الفاتورة</label>
+            <button id="addInvItemBtn" type="button" class="btn btn-soft btn-sm" onclick="addInvoiceItemRow()">＋ إضافة بند</button>
+          </div>
+          <div id="invItemsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="grid-form cols-3" style="margin-bottom:10px;">
+          <div>
+            <label id="invPaidLbl">المدفوع</label>
+            <input type="number" step="any" id="invPaidAmount" value="0" oninput="updateInvoiceTotals()" />
+          </div>
+          <div>
+            <label id="invTotalLbl">الإجمالي</label>
+            <input type="text" id="invTotalDisplay" readonly style="background:var(--primary-light);font-weight:900;" />
+          </div>
+          <div>
+            <label id="invRemLbl">المتبقي</label>
+            <input type="text" id="invRemDisplay" readonly style="background:#FFF5F5;color:#C53030;font-weight:900;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label id="invNotesLbl">ملاحظات</label>
+          <input type="text" id="invNotes" placeholder="ملاحظات إضافية..." />
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="invCancelBtn" type="button" class="btn btn-outline" onclick="closeModal('invoiceModal')">إلغاء</button>
+          <button id="invSaveBtn" type="submit" class="btn btn-primary">حفظ الفاتورة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="productModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="card-head">
+        <h2 id="prodModalTitle" class="card-title">بيانات الصنف</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <form onsubmit="saveProduct(event)">
+        <input type="hidden" id="prodEditId" />
+        <div class="grid-form" style="margin-bottom:10px;">
+          <div><label id="prodNameLbl">اسم الصنف</label><input type="text" id="prodName" required /></div>
+          <div class="grid-form cols-2">
+            <div><label id="prodStockLbl">الكمية الحالية</label><input type="number" step="any" id="prodStock" value="0" required /></div>
+            <div><label id="prodUnitLbl">الوحدة</label><input type="text" id="prodUnit" value="كغ / kg" required /></div>
+          </div>
+          <div class="grid-form cols-2">
+            <div><label id="prodBuyLbl">سعر الشراء</label><input type="number" step="any" id="prodBuy" value="0" required /></div>
+            <div><label id="prodSellLbl">سعر البيع</label><input type="number" step="any" id="prodSell" value="0" required /></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="prodCancelBtn" type="button" class="btn btn-outline" onclick="closeModal('productModal')">إلغاء</button>
+          <button id="prodSaveBtn" type="submit" class="btn btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="partyModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="card-head">
+        <h2 id="partyModalTitle" class="card-title">حساب عميل / مورد</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('partyModal')">✕</button>
+      </div>
+      <form onsubmit="saveParty(event)">
+        <div class="grid-form" style="margin-bottom:10px;">
+          <div><label id="partyNameLbl">الاسم</label><input type="text" id="partyName" required /></div>
+          <div>
+            <label id="partyTypeLbl">النوع</label>
+            <select id="partyType">
+              <option id="partyOptCust" value="customer">عميل / Müşteri</option>
+              <option id="partyOptSupp" value="supplier">مورد / Tedarikçi</option>
+              <option id="partyOptBoth" value="both">عميل ومورد / Her İkisi</option>
+            </select>
+          </div>
+          <div><label id="partyPhoneLbl">رقم الهاتف</label><input type="text" id="partyPhone" /></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="partyCancelBtn" type="button" class="btn btn-outline" onclick="closeModal('partyModal')">إلغاء</button>
+          <button id="partySaveBtn" type="submit" class="btn btn-primary">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="cashModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="card-head">
+        <h2 id="cashModalTitle" class="card-title">حركة صندوق / Kasa Hareketi</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('cashModal')">✕</button>
+      </div>
+      <form onsubmit="saveCashTx(event)">
+        <div class="grid-form" style="margin-bottom:10px;">
+          <div class="grid-form cols-2">
+            <div>
+              <label id="cashTypeLbl">النوع</label>
+              <select id="cashTxType">
+                <option id="cashOptIn" value="in">إيداع / Giriş (+)</option>
+                <option id="cashOptOut" value="out">سحب / Çıkış (-)</option>
+                <option id="cashOptSet" value="set">تعيين رصيد مباشر / Bakiye (=)</option>
+              </select>
+            </div>
+            <div>
+              <label id="cashCurrLbl">العملة</label>
+              <select id="cashTxCurrency">
+                <option value="TRY">TRY</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="SYP">SYP</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+              </select>
+            </div>
+          </div>
+          <div><label id="cashAmtLbl">المبلغ</label><input type="number" step="any" id="cashTxAmount" required /></div>
+          <div><label id="cashDescLbl">البيان</label><input type="text" id="cashTxDesc" placeholder="مثال: قبض نقدي أو مصروف..." /></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="cashCancelBtn" type="button" class="btn btn-outline" onclick="closeModal('cashModal')">إلغاء</button>
+          <button id="cashSaveBtn" type="submit" class="btn btn-primary">حفظ الحركة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="previewModal">
+    <div class="modal-card" style="max-width:740px;">
+      <div class="card-head no-print">
+        <h2 id="previewModalTitle" class="card-title">معاينة الفاتورة / Fatura Önizleme</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="savePngBtn" class="btn btn-soft btn-sm" onclick="downloadInvoiceImage()">🖼️ حفظ صورة PNG</button>
+          <button id="printPdfBtn" class="btn btn-primary btn-sm" onclick="printInvoiceOnly()">🖨️ طباعة / PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('previewModal')">✕</button>
+        </div>
+      </div>
+      <div id="invoicePreviewContent"></div>
+    </div>
+  </div>
+    <script>
+    const STORAGE_KEY = "ALTOVIA_COFFEE_DB";
+    let currentLang = "ar";
+    let currentPreviewInvoice = null;
+
+    const defaultDb = () => ({
+      currency: "TRY",
+      cash: { TRY: 0, USD: 0, EUR: 0, SYP: 0, SAR: 0, AED: 0 },
+      cashTx: [],
+      products: [
+        { id: "PRD-1", name: "بن محمص / Kavrulmuş Kahve", stock: 50, unit: "كغ / kg", buyPrice: 350, sellPrice: 480 }
+      ],
+      parties: [
+        { id: "PRT-1", name: "عميل نقدي / Peşin Müşteri", type: "customer", phone: "" }
+      ],
+      invoices: []
+    });
+
+    let db = loadDb();
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ALTOVIA_COFFEE_DB_V1");
+        if (!raw) return defaultDb();
+        const parsed = JSON.parse(raw);
+        return { ...defaultDb(), ...parsed, cash: { ...defaultDb().cash, ...(parsed.cash || {}) } };
+      } catch (e) {
+        return defaultDb();
+      }
+    }
+
+    function saveDb() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function fmt(num, curr) {
+      const val = Number(num || 0);
+      const c = curr || db.currency || "TRY";
+      const formatted = val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${c} ${formatted}`;
+    }
+
+    const UI_TEXT = {
+      ar: {
+        docTitle: "ALTOVIA COFFEE — المحاسبة والمخزون",
+        navDash: "المساعد", navInv: "الفواتير", navProd: "المخزون", navParties: "الحسابات", navCash: "الصندوق",
+        aiTitle: "ALTOVIA AI | المساعد الذكي للفواتير والحسابات",
+        aiDesc: "اكتب أو انطق تفاصيل الفاتورة (عميل أو مورد، أصناف، كميات، أسعار، مدفوع أو آجل) بالعربية أو التركية أو الإنجليزية",
+        aiPlaceholder: "مثال: فاتورة مبيعات للعميل أحمد 10 كغ بن بسعر...",
+        aiParse: "تحليل", voiceBtn: "🎤 اضغط للتحدث",
+        quickSale: "＋ فاتورة مبيعات", quickPurchase: "＋ فاتورة مشتريات",
+        recentInvTitle: "آخر الفواتير المسجلة", viewAllInv: "عرض الكل", allInvTitle: "سجل الفواتير",
+        invTabSale: "＋ مبيعات", invTabPurchase: "＋ مشتريات", prodTitle: "المخزون والمنتجات",
+        addProd: "＋ إضافة صنف", partiesTitle: "العملاء والموردون", addParty: "＋ إضافة حساب",
+        cashTitle: "الصندوق والسيولة", addCash: "＋ حركة صندوق", backupTitle: "النسخ الاحتياطي وإدارة البيانات",
+        exportJson: "⬇️ تصدير JSON", importJson: "⬆️ استيراد JSON", resetData: "🗑️ تصفير البيانات",
+        kpiSales: "إجمالي المبيعات", kpiCash: "رصيد الصندوق", kpiPayables: "ذمم علينا (الموردون)", kpiReceivables: "ذمم لنا (العملاء)",
+        invoicesCount: (n) => `${n} فواتير`, cashSub: "نقدي متاح", payablesSub: "مستحقات متبقية", receivablesSub: "مبالغ متبقية للتحصيل",
+        paid: "مدفوعة", partial: "جزئية", unpaid: "آجلة", noInvoices: "لا توجد فواتير بعد",
+        sale: "مبيعات", purchase: "مشتريات", viewBtn: "معاينة",
+        thNo: "الرقم", thDate: "التاريخ", thType: "النوع", thParty: "العميل / المورد", thTotal: "الإجمالي", thStatus: "الحالة",
+        thProd: "الصنف", thStock: "الكمية", thUnit: "الوحدة", thBuy: "سعر الشراء", thSell: "سعر البيع",
+        thPartyName: "الاسم", thPhone: "الهاتف", thBalance: "الرصيد",
+        partyCust: "عميل", partySupp: "مورد", partyBoth: "عميل ومورد",
+        thCashOp: "العملية", thCashDesc: "البيان", thCashAmt: "المبلغ",
+        newSaleTitle: "فاتورة مبيعات جديدة", newPurchaseTitle: "فاتورة مشتريات جديدة",
+        invPartyLbl: "العميل / المورد", invCurrLbl: "العملة", invDateLbl: "التاريخ", invItemsLbl: "بنود الفاتورة",
+        addInvItemBtn: "＋ إضافة بند", invPaidLbl: "المدفوع", invTotalLbl: "الإجمالي", invRemLbl: "المتبقي",
+        invNotesLbl: "ملاحظات", invNotesPh: "ملاحظات إضافية...", cancelBtn: "إلغاء", saveInvBtn: "حفظ الفاتورة",
+        prodModalTitle: "بيانات الصنف", prodNameLbl: "اسم الصنف", prodStockLbl: "الكمية الحالية", prodUnitLbl: "الوحدة",
+        prodBuyLbl: "سعر الشراء", prodSellLbl: "سعر البيع", saveBtn: "حفظ",
+        partyModalTitle: "حساب عميل / مورد", partyNameLbl: "الاسم", partyTypeLbl: "النوع",
+        partyOptCust: "عميل / Müşteri", partyOptSupp: "مورد / Tedarikçi", partyOptBoth: "عميل ومورد / Her İkisi", partyPhoneLbl: "رقم الهاتف",
+        cashModalTitle: "حركة صندوق / Kasa Hareketi", cashTypeLbl: "النوع",
+        cashOptIn: "إيداع / Giriş (+)", cashOptOut: "سحب / Çıkış (-)", cashOptSet: "تعيين رصيد مباشر / Bakiye (=)",
+        cashCurrLbl: "العملة", cashAmtLbl: "المبلغ", cashDescLbl: "البيان", cashDescPh: "مثال: قبض نقدي أو مصروف...", saveCashBtn: "حفظ الحركة",
+        previewModalTitle: "معاينة الفاتورة / Fatura Önizleme", savePngBtn: "🖼️ حفظ صورة PNG", printPdfBtn: "🖨️ طباعة / PDF",
+        aiEmpty: "يرجى إدخال نص الفاتورة أولاً.", aiDone: "تم تجهيز مسودة الفاتورة، راجعها واحفظها.",
+        voiceUnsupported: "المتصفح الحالي لا يدعم الإدخال الصوتي.", voiceListening: "جاري الاستماع...", voiceError: "تعذر التقاط الصوت.",
+        backupLoaded: "تم استيراد النسخة الاحتياطية بنجاح.", backupInvalid: "ملف JSON غير صالح.", resetConfirm: "سيتم حذف جميع البيانات الحالية. هل أنت متأكد؟"
+      },
+      tr: {
+        docTitle: "ALTOVIA COFFEE — Muhasebe ve Stok",
+        navDash: "Asistan", navInv: "Faturalar", navProd: "Stok", navParties: "Cariler", navCash: "Kasa",
+        aiTitle: "ALTOVIA AI | Akıllı Fatura ve Cari Asistanı",
+        aiDesc: "Fatura detaylarını (müşteri/tedarikçi, ürün, miktar, fiyat, ödenen/veresiye) Türkçe, Arapça veya İngilizce yazın ya da seslendirin",
+        aiPlaceholder: "Örnek: Ahmet müşterisine 10 kg kahve...",
+        aiParse: "Analiz", voiceBtn: "🎤 Konuşmak İçin Basın",
+        quickSale: "＋ Satış Faturası", quickPurchase: "＋ Alış Faturası",
+        recentInvTitle: "Son Kaydedilen Faturalar", viewAllInv: "Tümünü Gör", allInvTitle: "Fatura Geçmişi",
+        invTabSale: "＋ Satış", invTabPurchase: "＋ Alış", prodTitle: "Stok ve Ürünler",
+        addProd: "＋ Ürün Ekle", partiesTitle: "Müşteriler ve Tedarikçiler", addParty: "＋ Cari Ekle",
+        cashTitle: "Kasa ve Nakit", addCash: "＋ Kasa Hareketi", backupTitle: "Yedekleme ve Veri Yönetimi",
+        exportJson: "⬇️ JSON Dışa Aktar", importJson: "⬆️ JSON İçe Aktar", resetData: "🗑️ Verileri Sıfırla",
+        kpiSales: "Toplam Satış", kpiCash: "Kasa Bakiyesi", kpiPayables: "Borçlarımız (Tedarikçi)", kpiReceivables: "Alacaklarımız (Müşteri)",
+        invoicesCount: (n) => `${n} fatura`, cashSub: "Kullanılabilir nakit", payablesSub: "Kalan borçlar", receivablesSub: "Tahsil edilecek tutar",
+        paid: "Ödendi", partial: "Kısmi", unpaid: "Veresiye", noInvoices: "Henüz fatura yok",
+        sale: "Satış", purchase: "Alış", viewBtn: "Görüntüle",
+        thNo: "No", thDate: "Tarih", thType: "Tür", thParty: "Müşteri / Tedarikçi", thTotal: "Tutar", thStatus: "Durum",
+        thProd: "Ürün", thStock: "Stok", thUnit: "Birim", thBuy: "Alış", thSell: "Satış",
+        thPartyName: "Ad", thPhone: "Telefon", thBalance: "Bakiye",
+        partyCust: "Müşteri", partySupp: "Tedarikçi", partyBoth: "Her İkisi",
+        thCashOp: "İşlem", thCashDesc: "Açıklama", thCashAmt: "Tutar",
+        newSaleTitle: "Yeni Satış Faturası", newPurchaseTitle: "Yeni Alış Faturası",
+        invPartyLbl: "Müşteri / Tedarikçi", invCurrLbl: "Para Birimi", invDateLbl: "Tarih", invItemsLbl: "Fatura Kalemleri",
+        addInvItemBtn: "＋ Kalem Ekle", invPaidLbl: "Ödenen", invTotalLbl: "Toplam", invRemLbl: "Kalan",
+        invNotesLbl: "Notlar", invNotesPh: "Ek notlar...", cancelBtn: "İptal", saveInvBtn: "Faturayı Kaydet",
+        prodModalTitle: "Ürün Bilgileri", prodNameLbl: "Ürün Adı", prodStockLbl: "Mevcut Stok", prodUnitLbl: "Birim",
+        prodBuyLbl: "Alış Fiyatı", prodSellLbl: "Satış Fiyatı", saveBtn: "Kaydet",
+        partyModalTitle: "Müşteri / Tedarikçi Hesabı", partyNameLbl: "Adı", partyTypeLbl: "Tür",
+        partyOptCust: "عميل / Müşteri", partyOptSupp: "مورد / Tedarikçi", partyOptBoth: "عميل ومورد / Her İkisi", partyPhoneLbl: "Telefon Numarası",
+        cashModalTitle: "حركة صندوق / Kasa Hareketi", cashTypeLbl: "Tür",
+        cashOptIn: "إيداع / Giriş (+)", cashOptOut: "سحب / Çıkış (-)", cashOptSet: "تعيين رصيد مباشر / Bakiye (=)",
+        cashCurrLbl: "Para Birimi", cashAmtLbl: "Tutar", cashDescLbl: "Açıklama", cashDescPh: "Örn: Nakit tahsilat veya gider...", saveCashBtn: "Hareketi Kaydet",
+        previewModalTitle: "معاينة الفاتورة / Fatura Önizleme", savePngBtn: "🖼️ PNG Kaydet", printPdfBtn: "🖨️ Yazdır / PDF",
+        aiEmpty: "Lütfen bir fatura metni girin.", aiDone: "Fatura taslağı oluşturuldu. Kontrol edip kaydedebilirsiniz.",
+        voiceUnsupported: "Tarayıcınız sesli girişi desteklemiyor.", voiceListening: "Dinleniyor...", voiceError: "Ses algılanamadı.",
+        backupLoaded: "Yedek başarıyla yüklendi.", backupInvalid: "Geçersiz JSON dosyası.", resetConfirm: "Tüm veriler silinecek. Emin misiniz?"
+      },
+      en: {
+        docTitle: "ALTOVIA COFFEE — Accounting & Inventory",
+        navDash: "Assistant", navInv: "Invoices", navProd: "Inventory", navParties: "Accounts", navCash: "Cash",
+        aiTitle: "ALTOVIA AI | Smart Invoice & Ledger Assistant",
+        aiDesc: "Type or speak invoice details (customer/supplier, items, quantities, prices, paid/credit) in English, Arabic, or Turkish",
+        aiPlaceholder: "Example: Sales invoice for customer Ahmed 10 kg coffee at...",
+        aiParse: "Analyze", voiceBtn: "🎤 Tap to Speak",
+        quickSale: "＋ Sales Invoice", quickPurchase: "＋ Purchase Invoice",
+        recentInvTitle: "Recent Invoices", viewAllInv: "View All", allInvTitle: "Invoices History",
+        invTabSale: "＋ Sales", invTabPurchase: "＋ Purchases", prodTitle: "Inventory & Products",
+        addProd: "＋ Add Product", partiesTitle: "Customers & Suppliers", addParty: "＋ Add Account",
+        cashTitle: "Cash & Liquidity", addCash: "＋ Cash Entry", backupTitle: "Backup & Data Management",
+        exportJson: "⬇️ Export JSON", importJson: "⬆️ Import JSON", resetData: "🗑️ Reset Data",
+        kpiSales: "Total Sales", kpiCash: "Cash Balance", kpiPayables: "Payables (Suppliers)", kpiReceivables: "Receivables (Customers)",
+        invoicesCount: (n) => `${n} invoices`, cashSub: "Available cash", payablesSub: "Remaining payables", receivablesSub: "Amount to collect",
+        paid: "Paid", partial: "Partial", unpaid: "Credit", noInvoices: "No invoices yet",
+        sale: "Sales", purchase: "Purchase", viewBtn: "Preview",
+        thNo: "No", thDate: "Date", thType: "Type", thParty: "Customer / Supplier", thTotal: "Total", thStatus: "Status",
+        thProd: "Product", thStock: "Stock", thUnit: "Unit", thBuy: "Buy Price", thSell: "Sell Price",
+        thPartyName: "Name", thPhone: "Phone", thBalance: "Balance",
+        partyCust: "Customer", partySupp: "Supplier", partyBoth: "Both",
+        thCashOp: "Operation", thCashDesc: "Description", thCashAmt: "Amount",
+        newSaleTitle: "New Sales Invoice", newPurchaseTitle: "New Purchase Invoice",
+        invPartyLbl: "Customer / Supplier", invCurrLbl: "Currency", invDateLbl: "Date", invItemsLbl: "Invoice Items",
+        addInvItemBtn: "＋ Add Item", invPaidLbl: "Paid", invTotalLbl: "Total", invRemLbl: "Remaining",
+        invNotesLbl: "Notes", invNotesPh: "Additional notes...", cancelBtn: "Cancel", saveInvBtn: "Save Invoice",
+        prodModalTitle: "Product Details", prodNameLbl: "Product Name", prodStockLbl: "Current Stock", prodUnitLbl: "Unit",
+        prodBuyLbl: "Buy Price", prodSellLbl: "Sell Price", saveBtn: "Save",
+        partyModalTitle: "Customer / Supplier Account", partyNameLbl: "Name", partyTypeLbl: "Type",
+        partyOptCust: "عميل / Müşteri", partyOptSupp: "مورد / Tedarikçi", partyOptBoth: "عميل ومورد / Her İkisi", partyPhoneLbl: "Phone Number",
+        cashModalTitle: "حركة صندوق / Kasa Hareketi", cashTypeLbl: "Type",
+        cashOptIn: "إيداع / Giriş (+)", cashOptOut: "سحب / Çıkış (-)", cashOptSet: "تعيين رصيد مباشر / Bakiye (=)",
+        cashCurrLbl: "Currency", cashAmtLbl: "Amount", cashDescLbl: "Description", cashDescPh: "Example: Cash receipt or expense...", saveCashBtn: "Save Entry",
+        previewModalTitle: "معاينة الفاتورة / Fatura Önizleme", savePngBtn: "🖼️ Save PNG", printPdfBtn: "🖨️ Print / PDF",
+        aiEmpty: "Please enter invoice text first.", aiDone: "Invoice draft is ready. Review and save it.",
+        voiceUnsupported: "Your browser does not support voice input.", voiceListening: "Listening...", voiceError: "Could not capture voice.",
+        backupLoaded: "Backup imported successfully.", backupInvalid: "Invalid JSON file.", resetConfirm: "All current data will be deleted. Are you sure?"
+      }
+    };
+        function t(key) {
+      return UI_TEXT[currentLang]?.[key] ?? UI_TEXT.ar[key] ?? key;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.title = t("docTitle");
+
+      document.getElementById("langArBtn").classList.toggle("active", lang === "ar");
+      document.getElementById("langTrBtn").classList.toggle("active", lang === "tr");
+      document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+
+      document.getElementById("navDashLbl").textContent = t("navDash");
+      document.getElementById("navInvLbl").textContent = t("navInv");
+      document.getElementById("navProdLbl").textContent = t("navProd");
+      document.getElementById("navPartiesLbl").textContent = t("navParties");
+      document.getElementById("navCashLbl").textContent = t("navCash");
+
+      document.getElementById("aiTitle").textContent = t("aiTitle");
+      document.getElementById("aiDesc").textContent = t("aiDesc");
+      document.getElementById("aiPromptInput").placeholder = t("aiPlaceholder");
+      document.getElementById("aiParseBtn").textContent = t("aiParse");
+      document.getElementById("voiceBtn").textContent = t("voiceBtn");
+      document.getElementById("quickSaleBtn").textContent = t("quickSale");
+      document.getElementById("quickPurchaseBtn").textContent = t("quickPurchase");
+
+      document.getElementById("recentInvTitle").textContent = t("recentInvTitle");
+      document.getElementById("viewAllInvBtn").textContent = t("viewAllInv");
+      document.getElementById("allInvTitle").textContent = t("allInvTitle");
+      document.getElementById("invTabSaleBtn").textContent = t("invTabSale");
+      document.getElementById("invTabPurchaseBtn").textContent = t("invTabPurchase");
+      document.getElementById("prodTitle").textContent = t("prodTitle");
+      document.getElementById("addProdBtn").textContent = t("addProd");
+      document.getElementById("partiesTitle").textContent = t("partiesTitle");
+      document.getElementById("addPartyBtn").textContent = t("addParty");
+      document.getElementById("cashTitle").textContent = t("cashTitle");
+      document.getElementById("addCashBtn").textContent = t("addCash");
+      document.getElementById("backupTitle").textContent = t("backupTitle");
+      document.getElementById("exportJsonBtn").textContent = t("exportJson");
+      document.getElementById("importJsonLbl").childNodes[0].textContent = t("importJson") + " ";
+      document.getElementById("resetDataBtn").textContent = t("resetData");
+
+      document.getElementById("invPartyLbl").textContent = t("invPartyLbl");
+      document.getElementById("invCurrLbl").textContent = t("invCurrLbl");
+      document.getElementById("invDateLbl").textContent = t("invDateLbl");
+      document.getElementById("invItemsLbl").textContent = t("invItemsLbl");
+      document.getElementById("addInvItemBtn").textContent = t("addInvItemBtn");
+      document.getElementById("invPaidLbl").textContent = t("invPaidLbl");
+      document.getElementById("invTotalLbl").textContent = t("invTotalLbl");
+      document.getElementById("invRemLbl").textContent = t("invRemLbl");
+      document.getElementById("invNotesLbl").textContent = t("invNotesLbl");
+      document.getElementById("invNotes").placeholder = t("invNotesPh");
+      document.getElementById("invCancelBtn").textContent = t("cancelBtn");
+      document.getElementById("invSaveBtn").textContent = t("saveInvBtn");
+
+      document.getElementById("prodModalTitle").textContent = t("prodModalTitle");
+      document.getElementById("prodNameLbl").textContent = t("prodNameLbl");
+      document.getElementById("prodStockLbl").textContent = t("prodStockLbl");
+      document.getElementById("prodUnitLbl").textContent = t("prodUnitLbl");
+      document.getElementById("prodBuyLbl").textContent = t("prodBuyLbl");
+      document.getElementById("prodSellLbl").textContent = t("prodSellLbl");
+      document.getElementById("prodCancelBtn").textContent = t("cancelBtn");
+      document.getElementById("prodSaveBtn").textContent = t("saveBtn");
+
+      document.getElementById("partyModalTitle").textContent = t("partyModalTitle");
+      document.getElementById("partyNameLbl").textContent = t("partyNameLbl");
+      document.getElementById("partyTypeLbl").textContent = t("partyTypeLbl");
+      document.getElementById("partyOptCust").textContent = t("partyOptCust");
+      document.getElementById("partyOptSupp").textContent = t("partyOptSupp");
+      document.getElementById("partyOptBoth").textContent = t("partyOptBoth");
+      document.getElementById("partyPhoneLbl").textContent = t("partyPhoneLbl");
+      document.getElementById("partyCancelBtn").textContent = t("cancelBtn");
+      document.getElementById("partySaveBtn").textContent = t("saveBtn");
+
+      document.getElementById("cashModalTitle").textContent = t("cashModalTitle");
+      document.getElementById("cashTypeLbl").textContent = t("cashTypeLbl");
+      document.getElementById("cashOptIn").textContent = t("cashOptIn");
+      document.getElementById("cashOptOut").textContent = t("cashOptOut");
+      document.getElementById("cashOptSet").textContent = t("cashOptSet");
+      document.getElementById("cashCurrLbl").textContent = t("cashCurrLbl");
+      document.getElementById("cashAmtLbl").textContent = t("cashAmtLbl");
+      document.getElementById("cashDescLbl").textContent = t("cashDescLbl");
+      document.getElementById("cashTxDesc").placeholder = t("cashDescPh");
+      document.getElementById("cashCancelBtn").textContent = t("cancelBtn");
+      document.getElementById("cashSaveBtn").textContent = t("saveCashBtn");
+
+      document.getElementById("previewModalTitle").textContent = t("previewModalTitle");
+      document.getElementById("savePngBtn").textContent = t("savePngBtn");
+      document.getElementById("printPdfBtn").textContent = t("printPdfBtn");
+
+      renderAll();
+    }
+
+    function changeGlobalCurrency(val) {
+      db.currency = val;
+      saveDb();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      ["dashboard", "invoices", "products", "parties", "cash"].forEach(t => {
+        document.getElementById(`tab-${t}`).style.display = t === tabName ? "" : "none";
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tabName);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function renderKpis() {
+      const curr = db.currency || "TRY";
+      const sameCurrInvoices = db.invoices.filter(inv => (inv.currency || "TRY") === curr);
+      const salesList = sameCurrInvoices.filter(i => i.type === "sale");
+      const salesTotal = salesList.reduce((s, i) => s + Number(i.total || 0), 0);
+      const receivables = salesList.reduce((s, i) => s + Math.max(0, Number(i.total || 0) - Number(i.paid || 0)), 0);
+      const payables = sameCurrInvoices.filter(i => i.type === "purchase").reduce((s, i) => s + Math.max(0, Number(i.total || 0) - Number(i.paid || 0)), 0);
+      const cashVal = Number(db.cash[curr] || 0);
+
+      const cards = [
+        { t: t("kpiSales"), v: fmt(salesTotal, curr), s: UI_TEXT[currentLang].invoicesCount(salesList.length), icon: "📈" },
+        { t: t("kpiCash"), v: fmt(cashVal, curr), s: t("cashSub"), icon: "💳" },
+        { t: t("kpiPayables"), v: fmt(payables, curr), s: t("payablesSub"), icon: "🕒" },
+        { t: t("kpiReceivables"), v: fmt(receivables, curr), s: t("receivablesSub"), icon: "👥" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">${c.t}</span>
+            <span class="kpi-ico">${c.icon}</span>
+          </div>
+          <div class="kpi-val">${c.v}</div>
+          <div class="kpi-sub">${c.s}</div>
+        </div>
+      `).join("");
+    }
+
+    function statusBadge(inv) {
+      const rem = Number(inv.total || 0) - Number(inv.paid || 0);
+      if (rem <= 0.009) return `<span class="pill pill-paid">${t("paid")}</span>`;
+      if (Number(inv.paid || 0) > 0) return `<span class="pill pill-partial">${t("partial")}</span>`;
+      return `<span class="pill pill-unpaid">${t("unpaid")}</span>`;
+    }
+
+    function renderInvoiceRows(list, targetId) {
+      if (!list.length) {
+        document.getElementById(targetId).innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">${t("noInvoices")}</td></tr>`;
+        return;
+      }
+      document.getElementById(targetId).innerHTML = list.map(inv => `
+        <tr>
+          <td><strong>${inv.id}</strong></td>
+          <td>${inv.date}</td>
+          <td>${inv.type === "sale" ? t("sale") : t("purchase")}</td>
+          <td>${inv.partyName || "-"}</td>
+          <td><strong>${fmt(inv.total, inv.currency)}</strong></td>
+          <td>${statusBadge(inv)}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="openInvoicePreview('${inv.id}')">${t("viewBtn")}</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderInvoicesTable() {
+      const headHtml = `
+        <th>${t("thNo")}</th>
+        <th>${t("thDate")}</th>
+        <th>${t("thType")}</th>
+        <th>${t("thParty")}</th>
+        <th>${t("thTotal")}</th>
+        <th>${t("thStatus")}</th>
+        <th></th>
+      `;
+      document.getElementById("recentInvHead").innerHTML = headHtml;
+      document.getElementById("allInvHead").innerHTML = headHtml;
+      renderInvoiceRows(db.invoices.slice(0, 6), "recentInvBody");
+      renderInvoiceRows(db.invoices, "allInvBody");
+    }
+        function renderProducts() {
+      document.getElementById("prodHead").innerHTML = `
+        <th>${t("thProd")}</th>
+        <th>${t("thStock")}</th>
+        <th>${t("thUnit")}</th>
+        <th>${t("thBuy")}</th>
+        <th>${t("thSell")}</th>
+      `;
+      document.getElementById("prodBody").innerHTML = db.products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.stock}</td>
+          <td>${p.unit}</td>
+          <td>${fmt(p.buyPrice)}</td>
+          <td>${fmt(p.sellPrice)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function openProductModal() {
+      document.getElementById("prodEditId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodStock").value = "0";
+      document.getElementById("prodUnit").value = "كغ / kg";
+      document.getElementById("prodBuy").value = "0";
+      document.getElementById("prodSell").value = "0";
+      openModal("productModal");
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      if (!name) return;
+      db.products.push({
+        id: "PRD-" + Date.now().toString().slice(-5),
+        name,
+        stock: Number(document.getElementById("prodStock").value || 0),
+        unit: document.getElementById("prodUnit").value.trim() || "كغ / kg",
+        buyPrice: Number(document.getElementById("prodBuy").value || 0),
+        sellPrice: Number(document.getElementById("prodSell").value || 0)
+      });
+      saveDb();
+      closeModal("productModal");
+      renderAll();
+    }
+
+    function renderParties() {
+      const curr = db.currency || "TRY";
+      document.getElementById("partiesHead").innerHTML = `
+        <th>${t("thPartyName")}</th>
+        <th>${t("thType")}</th>
+        <th>${t("thPhone")}</th>
+        <th>${t("thBalance")}</th>
+      `;
+      document.getElementById("partiesBody").innerHTML = db.parties.map(pt => {
+        const typeLabel = pt.type === "customer" ? t("partyCust") : pt.type === "supplier" ? t("partySupp") : t("partyBoth");
+        const bal = db.invoices
+          .filter(inv => inv.partyName === pt.name && (inv.currency || "TRY") === curr)
+          .reduce((sum, inv) => {
+            const rem = Number(inv.total || 0) - Number(inv.paid || 0);
+            return inv.type === "sale" ? sum + rem : sum - rem;
+          }, 0);
+        return `
+          <tr>
+            <td><strong>${pt.name}</strong></td>
+            <td>${typeLabel}</td>
+            <td>${pt.phone || "-"}</td>
+            <td><strong>${fmt(bal, curr)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openPartyModal() {
+      document.getElementById("partyName").value = "";
+      document.getElementById("partyPhone").value = "";
+      openModal("partyModal");
+    }
+
+    function saveParty(e) {
+      e.preventDefault();
+      const name = document.getElementById("partyName").value.trim();
+      if (!name) return;
+      db.parties.push({
+        id: "PRT-" + Date.now().toString().slice(-5),
+        name,
+        type: document.getElementById("partyType").value,
+        phone: document.getElementById("partyPhone").value.trim()
+      });
+      saveDb();
+      closeModal("partyModal");
+      renderAll();
+    }
+
+    function renderCash() {
+      const currencies = ["TRY", "USD", "EUR", "SYP", "SAR", "AED"];
+      document.getElementById("cashBalancesSummary").innerHTML = currencies.map(c => `
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-title">${c}</span><span class="kpi-ico">💵</span></div>
+          <div class="kpi-val">${fmt(db.cash[c] || 0, c)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("cashHead").innerHTML = `
+        <th>${t("thDate")}</th>
+        <th>${t("thCashOp")}</th>
+        <th>${t("thCashDesc")}</th>
+        <th>${t("thCashAmt")}</th>
+      `;
+      document.getElementById("cashBody").innerHTML = db.cashTx.slice(0, 30).map(tx => `
+        <tr>
+          <td>${tx.date}</td>
+          <td>${tx.type}</td>
+          <td>${tx.desc || "-"}</td>
+          <td><strong>${fmt(tx.amount, tx.currency)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function openCashModal() {
+      document.getElementById("cashTxAmount").value = "";
+      document.getElementById("cashTxDesc").value = "";
+      document.getElementById("cashTxCurrency").value = db.currency || "TRY";
+      openModal("cashModal");
+    }
+
+    function saveCashTx(e) {
+      e.preventDefault();
+      const type = document.getElementById("cashTxType").value;
+      const curr = document.getElementById("cashTxCurrency").value;
+      const amt = Number(document.getElementById("cashTxAmount").value || 0);
+      const desc = document.getElementById("cashTxDesc").value.trim();
+      if (type === "in") db.cash[curr] = Number(db.cash[curr] || 0) + amt;
+      else if (type === "out") db.cash[curr] = Number(db.cash[curr] || 0) - amt;
+      else if (type === "set") db.cash[curr] = amt;
+
+      db.cashTx.unshift({
+        id: "CSH-" + Date.now().toString().slice(-5),
+        date: new Date().toISOString().slice(0, 10),
+        type,
+        currency: curr,
+        amount: amt,
+        desc
+      });
+      saveDb();
+      closeModal("cashModal");
+      renderAll();
+    }
+
+    function openInvoiceModal(type, prefill = null) {
+      document.getElementById("invType").value = type;
+      document.getElementById("invoiceModalTitle").textContent = type === "sale" ? t("newSaleTitle") : t("newPurchaseTitle");
+      document.getElementById("invDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("invCurrency").value = prefill?.currency || db.currency || "TRY";
+
+      const partySelect = document.getElementById("invPartySelect");
+      partySelect.innerHTML = db.parties.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+      if (prefill?.partyName) {
+        const exists = Array.from(partySelect.options).some(o => o.value === prefill.partyName);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = prefill.partyName;
+          opt.textContent = prefill.partyName;
+          partySelect.appendChild(opt);
+        }
+        partySelect.value = prefill.partyName;
+      }
+
+      document.getElementById("invItemsContainer").innerHTML = "";
+      const items = prefill?.items?.length ? prefill.items : [{ productName: db.products[0]?.name || "", qty: 1, price: type === "sale" ? (db.products[0]?.sellPrice || 0) : (db.products[0]?.buyPrice || 0) }];
+      items.forEach(it => addInvoiceItemRow(it));
+
+      document.getElementById("invPaidAmount").value = prefill?.paid ?? 0;
+      document.getElementById("invNotes").value = prefill?.notes || "";
+      updateInvoiceTotals();
+      openModal("invoiceModal");
+    }
+
+    function addInvoiceItemRow(item = {}) {
+      const wrap = document.getElementById("invItemsContainer");
+      const row = document.createElement("div");
+      row.className = "grid-form cols-3";
+      row.style.background = "#F7FAF8";
+      row.style.padding = "8px";
+      row.style.borderRadius = "10px";
+      row.innerHTML = `
+        <div>
+          <label>${t("thProd")}</label>
+          <input type="text" class="item-name" list="productSuggestions" value="${item.productName || ""}" oninput="updateInvoiceTotals()" required />
+        </div>
+        <div>
+          <label>${t("thStock")}</label>
+          <input type="number" step="any" class="item-qty" value="${item.qty ?? 1}" oninput="updateInvoiceTotals()" required />
+        </div>
+        <div>
+          <label>${t("thTotal")} / Unit</label>
+          <input type="number" step="any" class="item-price" value="${item.price ?? 0}" oninput="updateInvoiceTotals()" required />
+        </div>
+      `;
+      wrap.appendChild(row);
+      updateInvoiceTotals();
+    }
+
+    function calcInvoiceDraftTotal() {
+      let total = 0;
+      document.querySelectorAll("#invItemsContainer > div").forEach(row => {
+        const q = Number(row.querySelector(".item-qty")?.value || 0);
+        const p = Number(row.querySelector(".item-price")?.value || 0);
+        total += q * p;
+      });
+      return total;
+    }
+
+    function updateInvoiceTotals() {
+      const curr = document.getElementById("invCurrency").value || "TRY";
+      const total = calcInvoiceDraftTotal();
+      const paid = Number(document.getElementById("invPaidAmount").value || 0);
+      const rem = Math.max(0, total - paid);
+      document.getElementById("invTotalDisplay").value = fmt(total, curr);
+      document.getElementById("invRemDisplay").value = fmt(rem, curr);
+    }
+
+    function saveInvoice(e) {
+      e.preventDefault();
+      const type = document.getElementById("invType").value;
+      const partyName = document.getElementById("invPartySelect").value;
+      const currency = document.getElementById("invCurrency").value || "TRY";
+      const date = document.getElementById("invDate").value;
+      const paid = Number(document.getElementById("invPaidAmount").value || 0);
+      const notes = document.getElementById("invNotes").value.trim();
+
+      const items = [];
+      document.querySelectorAll("#invItemsContainer > div").forEach(row => {
+        const productName = row.querySelector(".item-name").value.trim();
+        const qty = Number(row.querySelector(".item-qty").value || 0);
+        const price = Number(row.querySelector(".item-price").value || 0);
+        if (productName && qty > 0) items.push({ productName, qty, price });
+      });
+
+      const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+      const inv = {
+        id: (type === "sale" ? "SAL-" : "PUR-") + Date.now().toString().slice(-5),
+        type,
+        partyName,
+        currency,
+        date,
+        items,
+        total,
+        paid,
+        notes
+      };
+
+      items.forEach(it => {
+        const prod = db.products.find(p => p.name.toLowerCase() === it.productName.toLowerCase());
+        if (prod) {
+          prod.stock = Number(prod.stock || 0) + (type === "sale" ? -it.qty : it.qty);
+        }
+      });
+
+      if (paid > 0) {
+        db.cash[currency] = Number(db.cash[currency] || 0) + (type === "sale" ? paid : -paid);
+        db.cashTx.unshift({
+          id: "CSH-" + Date.now().toString().slice(-5),
+          date,
+          type: type === "sale" ? "in" : "out",
+          currency,
+          amount: paid,
+          desc: `${inv.id} - ${partyName}`
+        });
+      }
+
+      db.invoices.unshift(inv);
+      saveDb();
+      closeModal("invoiceModal");
+      renderAll();
+    }
+        function openInvoicePreview(invId) {
+      const inv = db.invoices.find(i => i.id === invId);
+      if (!inv) return;
+      currentPreviewInvoice = inv;
+      const rem = Math.max(0, Number(inv.total || 0) - Number(inv.paid || 0));
+
+      const rowsHtml = (inv.items || []).map((it, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${it.productName}</td>
+          <td>${it.qty}</td>
+          <td>${fmt(it.price, inv.currency)}</td>
+          <td><strong>${fmt(Number(it.qty || 0) * Number(it.price || 0), inv.currency)}</strong></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("invoicePreviewContent").innerHTML = `
+        <div id="printableInvoiceCard" style="border:1.5px solid #0F6A48;border-radius:14px;padding:18px;background:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0F6A48;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;color:#0F6A48;font-size:20px;font-weight:900;">ALTOVIA COFFEE</h2>
+              <div style="font-size:12px;font-weight:700;color:#14201A;">Muhammed Abdulmünim - Gıda mühendisi</div>
+              <div style="font-size:11.5px;font-weight:600;color:#5A6B62;">Muhammed Haj Steyfi</div>
+            </div>
+            <div style="text-align:end;">
+              <div style="font-size:15px;font-weight:900;color:#0A4D34;">${inv.type === "sale" ? t("sale") : t("purchase")} — ${inv.id}</div>
+              <div style="font-size:12px;color:#5A6B62;">${t("thDate")}: <strong>${inv.date}</strong></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:12px;background:#F4F8F6;padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:12.5px;flex-wrap:wrap;">
+            <div><strong>${t("thParty")}:</strong> ${inv.partyName || "-"}</div>
+            <div><strong>${t("invCurrLbl")}:</strong> ${inv.currency || "TRY"}</div>
+          </div>
+
+          <div class="table-box" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${t("thProd")}</th>
+                  <th>${t("thStock")}</th>
+                  <th>${t("thSell")}</th>
+                  <th>${t("thTotal")}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#F7FAF8;padding:12px;border-radius:10px;font-size:12.5px;">
+            <div><strong>${t("invTotalLbl")}:</strong> ${fmt(inv.total, inv.currency)}</div>
+            <div><strong>${t("invPaidLbl")}:</strong> ${fmt(inv.paid, inv.currency)}</div>
+            <div><strong style="color:#C53030;">${t("invRemLbl")}:</strong> ${fmt(rem, inv.currency)}</div>
+          </div>
+
+          ${inv.notes ? `<div style="margin-top:10px;font-size:12px;color:#5A6B62;"><strong>${t("invNotesLbl")}:</strong> ${inv.notes}</div>` : ""}
+        </div>
+      `;
+      openModal("previewModal");
+    }
+
+    function printInvoiceOnly() {
+      const cardEl = document.getElementById("printableInvoiceCard");
+      if (!cardEl) {
+        window.print();
+        return;
+      }
+      const dir = document.documentElement.dir || "rtl";
+      const lang = document.documentElement.lang || "ar";
+      const printWin = window.open("", "_blank", "width=850,height=1100");
+      if (!printWin) {
+        window.print();
+        return;
+      }
+      printWin.document.open();
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="${lang}" dir="${dir}">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${currentPreviewInvoice?.id || "ALTOVIA COFFEE"}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+          <style>
+            @page { size: A4 portrait; margin: 10mm; }
+            html, body {
+              margin: 0;
+              padding: 0;
+              background: #fff;
+              font-family: "Cairo", system-ui, sans-serif;
+              color: #14201A;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .print-wrap { width: 100%; max-width: 190mm; margin: 0 auto; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { padding: 7px 6px; border-bottom: 1px solid #DCE5E0; text-align: start; }
+            th { background: #F7FAF8; color: #5A6B62; font-weight: 800; }
+          </style>
+        </head>
+        <body>
+          <div class="print-wrap">${cardEl.outerHTML}</div>
+          <script>
+            window.onload = function() {
+              setTimeout(function() {
+                window.print();
+                window.close();
+              }, 250);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    function downloadInvoiceImage() {
+      const inv = currentPreviewInvoice;
+      if (!inv) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 620;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0F6A48";
+      ctx.fillRect(0, 0, canvas.width, 96);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 28px Cairo, sans-serif";
+      ctx.fillText("ALTOVIA COFFEE", 32, 44);
+      ctx.font = "16px Cairo, sans-serif";
+      ctx.fillText("Muhammed Abdulmünim - Gıda mühendisi | Muhammed Haj Steyfi", 32, 74);
+
+      ctx.fillStyle = "#14201A";
+      ctx.font = "bold 20px Cairo, sans-serif";
+      ctx.fillText(`${inv.id}  |  ${inv.date}  |  ${inv.partyName || "-"}`, 32, 145);
+
+      let y = 200;
+      ctx.font = "17px Cairo, sans-serif";
+      (inv.items || []).forEach((it, i) => {
+        ctx.fillText(`${i + 1}. ${it.productName} — ${it.qty} × ${it.price} = ${Number(it.qty) * Number(it.price)} ${inv.currency}`, 32, y);
+        y += 32;
+      });
+
+      y += 20;
+      ctx.font = "bold 19px Cairo, sans-serif";
+      ctx.fillText(`${t("invTotalLbl")}: ${fmt(inv.total, inv.currency)}   |   ${t("invPaidLbl")}: ${fmt(inv.paid, inv.currency)}`, 32, y);
+
+      const link = document.createElement("a");
+      link.download = `${inv.id}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function runAiParser() {
+      const raw = document.getElementById("aiPromptInput").value.trim();
+      const msgEl = document.getElementById("aiStatusMsg");
+      if (!raw) {
+        msgEl.textContent = t("aiEmpty");
+        return;
+      }
+
+      const lower = raw.toLowerCase();
+      const isPurchase = /شراء|مشتريات|مورد|alış|alım|tedarik|purchase|buy|supplier/.test(lower);
+      const type = isPurchase ? "purchase" : "sale";
+
+      let currency = db.currency || "TRY";
+      if (/usd|\$|دولار/.test(lower)) currency = "USD";
+      else if (/eur|€|يورو/.test(lower)) currency = "EUR";
+      else if (/try|₺|ليرة|tl/.test(lower)) currency = "TRY";
+      else if (/sar|ريال/.test(lower)) currency = "SAR";
+      else if (/aed|درهم/.test(lower)) currency = "AED";
+      else if (/syp|سوري/.test(lower)) currency = "SYP";
+
+      const nums = (raw.match(/\d+(?:[.,]\d+)?/g) || []).map(n => Number(n.replace(",", ".")));
+      const qty = nums[0] || 1;
+      const price = nums[1] || (type === "sale" ? (db.products[0]?.sellPrice || 0) : (db.products[0]?.buyPrice || 0));
+
+      let matchedParty = db.parties[0]?.name || "";
+      for (const pt of db.parties) {
+        if (pt.name && lower.includes(pt.name.split("/")[0].trim().toLowerCase())) {
+          matchedParty = pt.name;
+          break;
+        }
+      }
+
+      let matchedProd = db.products[0]?.name || "بن محمص / Kavrulmuş Kahve";
+      for (const pr of db.products) {
+        const firstPart = pr.name.split("/")[0].trim().toLowerCase();
+        if (firstPart && lower.includes(firstPart)) {
+          matchedProd = pr.name;
+          break;
+        }
+      }
+
+      msgEl.textContent = t("aiDone");
+      openInvoiceModal(type, {
+        partyName: matchedParty,
+        currency,
+        items: [{ productName: matchedProd, qty, price }],
+        paid: /آجل|veresiye|credit|unpaid/.test(lower) ? 0 : qty * price,
+        notes: raw
+      });
+    }
+
+    function startVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const msgEl = document.getElementById("aiStatusMsg");
+      if (!SR) {
+        msgEl.textContent = t("voiceUnsupported");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = currentLang === "tr" ? "tr-TR" : currentLang === "en" ? "en-US" : "ar-SA";
+      msgEl.textContent = t("voiceListening");
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        document.getElementById("aiPromptInput").value = transcript;
+        runAiParser();
+      };
+      rec.onerror = () => {
+        msgEl.textContent = t("voiceError");
+      };
+      rec.start();
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ALTOVIA_COFFEE_BACKUP_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJsonBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          db = { ...defaultDb(), ...parsed, cash: { ...defaultDb().cash, ...(parsed.cash || {}) } };
+          saveDb();
+          renderAll();
+          alert(t("backupLoaded"));
+        } catch (err) {
+          alert(t("backupInvalid"));
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function resetAllData() {
+      if (!confirm(t("resetConfirm"))) return;
+      db = defaultDb();
+      saveDb();
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("globalCurrency").value = db.currency || "TRY";
+      renderKpis();
+      renderInvoicesTable();
+      renderProducts();
+      renderParties();
+      renderCash();
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    setLang("ar");
+  </script>
+</body>
+</html>
